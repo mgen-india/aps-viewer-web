@@ -1,25 +1,43 @@
 .login-page {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px;
+  background: linear-gradient(105deg, #0c4a6e 0%, #075985 48%, #0380d5 100%);
+  color: #fff;
+}
+
+.login-hero h2 { font-size: 2rem; margin: 0 0 12px; }
+.login-hero p { margin: 0; opacity: 0.85; }
+
+.login-panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0f2f5;
+  padding: 32px;
+  background: #fff;
 }
 
 .login-card {
-  background: white;
-  padding: 48px 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-  text-align: center;
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
+}
+
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-hero { display: none; }
 }
 
 .app-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #1a1a2e;
+  color: #0f172a;
   margin: 0 0 8px 0;
 }
 
@@ -45,7 +63,7 @@
 .login-btn {
   width: 100%;
   padding: 14px;
-  background: #0696d7;
+  background: #0380d5;
   color: white;
   border: none;
   border-radius: 8px;
@@ -56,7 +74,7 @@
 }
 
 .login-btn:hover:not(:disabled) {
-  background: #0578b5;
+  background: #075985;
 }
 
 .login-btn:disabled {

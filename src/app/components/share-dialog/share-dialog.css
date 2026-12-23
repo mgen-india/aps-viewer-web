@@ -28,7 +28,7 @@
 .dialog-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #1a1a2e;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -52,7 +52,7 @@
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
-  background: #f8f9ff;
+  background: #f2f8fd;
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -60,8 +60,8 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #e3f2fd;
-  color: #0696d7;
+  background: #e6f2fb;
+  color: #0380d5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,7 +72,7 @@
 
 .file-name {
   font-size: 0.875rem;
-  color: #1a1a2e;
+  color: #0f172a;
   font-weight: 500;
   word-break: break-all;
 }
@@ -93,7 +93,7 @@
   width: 18px;
   height: 18px;
   border: 2px solid #e0e0e0;
-  border-top-color: #0696d7;
+  border-top-color: #0380d5;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   flex-shrink: 0;
@@ -131,21 +131,21 @@
 }
 
 .expiry-btn:hover {
-  border-color: #0696d7;
-  color: #0696d7;
+  border-color: #0380d5;
+  color: #0380d5;
 }
 
 .expiry-btn.active {
-  border-color: #0696d7;
-  background: #e3f2fd;
-  color: #0696d7;
+  border-color: #0380d5;
+  background: #e6f2fb;
+  color: #0380d5;
   font-weight: 600;
 }
 
 .generate-btn {
   width: 100%;
   padding: 14px;
-  background: #0696d7;
+  background: #0380d5;
   color: white;
   border: none;
   border-radius: 8px;
@@ -156,7 +156,7 @@
 }
 
 .generate-btn:hover {
-  background: #0578b5;
+  background: #075985;
 }
 
 .url-row {
@@ -172,13 +172,13 @@
   border-radius: 8px;
   font-size: 0.8rem;
   color: #333;
-  background: #f8f9ff;
+  background: #f2f8fd;
   outline: none;
 }
 
 .copy-btn {
   padding: 10px 16px;
-  background: #0696d7;
+  background: #0380d5;
   color: white;
   border: none;
   border-radius: 8px;
@@ -191,7 +191,7 @@
 }
 
 .copy-btn:hover {
-  background: #0578b5;
+  background: #075985;
 }
 
 .expiry-note {
@@ -230,13 +230,13 @@
 }
 
 .version-item:hover {
-  border-color: #0696d7;
-  background: #f8f9ff;
+  border-color: #0380d5;
+  background: #f2f8fd;
 }
 
 .version-item.active {
-  border-color: #0696d7;
-  background: #e3f2fd;
+  border-color: #0380d5;
+  background: #e6f2fb;
 }
 
 .version-info {
@@ -248,7 +248,7 @@
 .version-number {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #1a1a2e;
+  color: #0f172a;
 }
 
 .version-meta {
@@ -257,14 +257,14 @@
 }
 
 .version-check {
-  color: #0696d7;
+  color: #0380d5;
   font-weight: 700;
 }
 
 .selected-version-note {
   font-size: 0.8rem;
-  color: #0696d7;
-  background: #e3f2fd;
+  color: #0380d5;
+  background: #e6f2fb;
   padding: 6px 12px;
   border-radius: 6px;
   margin: 0 0 16px;

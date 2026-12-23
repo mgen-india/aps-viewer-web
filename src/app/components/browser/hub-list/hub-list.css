@@ -20,7 +20,7 @@
 }
 
 .list-item:hover {
-  background: #f8f9ff;
+  background: #f2f8fd;
 }
 
 .item-icon {
@@ -36,8 +36,8 @@
 }
 
 .hub-icon {
-  background: #e3f2fd;
-  color: #0696d7;
+  background: #e6f2fb;
+  color: #0380d5;
 }
 
 .item-info {
@@ -50,7 +50,7 @@
 .item-name {
   font-size: 0.9rem;
   font-weight: 500;
-  color: #1a1a2e;
+  color: #0f172a;
 }
 
 .item-type {

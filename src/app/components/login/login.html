@@ -1,26 +1,27 @@
 <div class="login-page">
-  <div class="login-card">
+  <section class="login-hero">
+    <h2>Your project models and drawings in one place</h2>
+    <p>Browse your hubs, open models and share them.</p>
+  </section>
 
-    <h1 class="app-title">MGEN Apps</h1>
-    <p class="app-subtitle">Powered by Autodesk Platform Services</p>
+  <section class="login-panel">
+    <div class="login-card">
+      <h1 class="app-title">Simple Viewer</h1>
+      <p class="app-subtitle">Powered by Autodesk Platform Services</p>
 
-    @if (showUnauthorizedBanner) {
-      <div class="banner banner-warning">
-        You must be logged in to access <strong>{{ unauthorizedPageName }}</strong>
-      </div>
-    }
-
-    <button
-      class="login-btn"
-      [disabled]="isLoading"
-      (click)="onLogin()"
-    >
-      @if (isLoading) {
-        <span>Redirecting...</span>
-      } @else {
-        <span>Login with Autodesk</span>
+      @if (showUnauthorizedBanner) {
+        <div class="banner banner-warning">
+          You must be logged in to access <strong>{{ unauthorizedPageName }}</strong>
+        </div>
       }
-    </button>
 
-  </div>
+      <button class="login-btn" [disabled]="isLoading" (click)="onLogin()">
+        @if (isLoading) {
+          <span>Redirecting...</span>
+        } @else {
+          <span>Login with Autodesk</span>
+        }
+      </button>
+    </div>
+  </section>
 </div>

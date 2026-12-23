@@ -20,11 +20,11 @@
 }
 
 .list-item:hover {
-  background: #f8f9ff;
+  background: #f2f8fd;
 }
 
 .list-item.selected {
-  background: #e3f2fd;
+  background: #e6f2fb;
 }
 
 .item-icon {
@@ -43,8 +43,8 @@
 }
 
 .file-icon {
-  background: #e3f2fd;
-  color: #0696d7;
+  background: #e6f2fb;
+  color: #0380d5;
   font-size: 0.6rem;
   font-weight: 700;
 }
@@ -59,7 +59,7 @@
 .item-name {
   font-size: 0.9rem;
   font-weight: 500;
-  color: #1a1a2e;
+  color: #0f172a;
 }
 
 .item-ext {
@@ -76,7 +76,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #0696d7;
+  background: #0380d5;
   color: white;
   display: flex;
   align-items: center;

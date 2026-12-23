@@ -10,7 +10,18 @@ export const routes: Routes = [
     component: Login
   },
 
+  {
+    path: '',
+    redirectTo: 'admin',
+    pathMatch: 'full'
+  },
+
   // Post-login landing. Role-based routing stub — real roles come later.
+  {
+    path: '',
+    loadComponent: () => import('./components/shell/shell').then(m => m.Shell),
+    canActivate: [authGuard],
+    children: [
   {
     path: 'admin',
     loadComponent: () => import('./components/admin-router/admin-router').then(m => m.AdminRouter),
@@ -27,6 +38,8 @@ export const routes: Routes = [
     loadComponent: () => import('./components/browser/browser').then(m => m.Browser),
     canActivate: [authGuard]
   },
+    ]
+  },
   {
     path: 'view/auth/:urn',
     loadComponent: () => import('./components/viewer/viewer').then(m => m.Viewer),
@@ -35,11 +48,6 @@ export const routes: Routes = [
   {
     path: 'view/:token',
     loadComponent: () => import('./components/viewer/viewer').then(m => m.Viewer)
-  },
-  {
-    path: '',
-    redirectTo: 'admin',
-    pathMatch: 'full'
   },
   {
     path: '**',
