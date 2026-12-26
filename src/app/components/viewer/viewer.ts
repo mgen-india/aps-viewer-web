@@ -45,13 +45,9 @@ export class Viewer implements OnInit, OnDestroy {
       const fileName = this.route.snapshot.queryParamMap.get('file_name') || 'Model';
       this.translationService.getAuthViewerData(urn, fileName).subscribe({
       next: (data) => {
-        console.log('data received', data);
-        console.log('isLoading before set', this.isLoading);
         this.viewerData = data;
         this.isLoading = false;
-        console.log('isLoading after set', this.isLoading);
         this.cdr.detectChanges();
-        console.log('detectChanges called');
         this.loadViewerSDK(data);
       },
         error: () => {

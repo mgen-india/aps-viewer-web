@@ -13,6 +13,7 @@ describe('ShareDialog', () => {
 
     fixture = TestBed.createComponent(ShareDialog);
     component = fixture.componentInstance;
+    component.file = { project_id: 'p', content_id: 'c', name: 'f.rvt' } as any;
     await fixture.whenStable();
   });
 
