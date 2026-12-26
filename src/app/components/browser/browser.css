@@ -3,22 +3,23 @@
 }
 
 .browser-card {
-  background: white;
-  border-radius: 12px;
+  background: #fff;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(12, 74, 110, 0.08);
   overflow: hidden;
 }
 
 .browser-header {
-  padding: 20px 24px 0;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: linear-gradient(105deg, #0c4a6e 0%, #075985 48%, #0380d5 100%);
+  color: #fff;
 }
 
-.browser-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0 0 16px;
-}
+.browser-title { font-size: 1.5rem; font-weight: 600; margin: 0 0 4px; }
+.browser-subtitle { margin: 0; font-size: 0.9rem; opacity: 0.85; }
 
 .browser-loading {
   display: flex;

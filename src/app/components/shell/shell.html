@@ -1,1 +1,32 @@
-<p>shell works!</p>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="/logo.svg" alt="" width="28" height="28">Simple Viewer</div>
+    <nav>
+      <a routerLink="/browser" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6l2 2h10v11H3z"/></svg>
+        Viewer
+      </a>
+    </nav>
+    @if (user(); as u) {
+      <div class="user">
+        <span class="avatar">{{ initials(u.name || u.email) }}</span>
+        <div class="user-info">
+          <span class="user-name">{{ u.name }}</span>
+          <span>{{ u.email }}</span>
+        </div>
+      </div>
+    }
+    <button class="logout" (click)="onLogout()">Log out</button>
+  </aside>
+  <div class="main">
+    <main class="content"><router-outlet /></main>
+    <footer>
+    <img src="/microgenesis_logo_blue.webp" alt="Microgenesis" width="140">
+    <span>© 2026 Microgenesis</span>
+        <span class="aps">
+        <img src="/autodesk-logo.webp" alt="" height="14">
+    Powered by Autodesk Platform Services
+    </span>
+    </footer>
+  </div>
+</div>

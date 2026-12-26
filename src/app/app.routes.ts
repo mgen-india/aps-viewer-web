@@ -12,26 +12,17 @@ export const routes: Routes = [
 
   {
     path: '',
-    redirectTo: 'admin',
+    redirectTo: 'browser',
     pathMatch: 'full'
   },
 
-  // Post-login landing. Role-based routing stub — real roles come later.
   {
     path: '',
     loadComponent: () => import('./components/shell/shell').then(m => m.Shell),
     canActivate: [authGuard],
     children: [
-  {
-    path: 'admin',
-    loadComponent: () => import('./components/admin-router/admin-router').then(m => m.AdminRouter),
-    canActivate: [authGuard]
-  },
-
-  // Dashboard flow (project-picker, project-dashboard, and the domain
-  // panels) moved to aps-dashboards-web. admin-router's 'dashboard' role
-  // button still navigates to '/dashboard' — that's intentional, it's
-  // handled outside this app now.
+  // FRONTEND_ADMIN_URL still points here after login
+  { path: 'admin', redirectTo: 'browser' },
 
   {
     path: 'browser',
