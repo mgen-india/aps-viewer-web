@@ -3,7 +3,7 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #1a1a2e;
+  background: #0c4a6e;
   overflow: hidden;
 }
 
@@ -80,14 +80,14 @@
 .viewer-filename {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #1a1a2e;
+  color: #0f172a;
 }
 
 .viewer-badge {
   font-size: 0.7rem;
   font-weight: 600;
-  background: #e3f2fd;
-  color: #0696d7;
+  background: #e6f2fb;
+  color: #0380d5;
   padding: 2px 8px;
   border-radius: 20px;
   text-transform: uppercase;
@@ -146,12 +146,12 @@
 }
 
 .panel-tab:hover {
-  color: #0696d7;
+  color: #0380d5;
 }
 
 .panel-tab.active {
-  color: #0696d7;
-  border-bottom-color: #0696d7;
+  color: #0380d5;
+  border-bottom-color: #0380d5;
 }
 
 .panel-list {
@@ -177,9 +177,9 @@
 }
 
 .panel-item.active {
-  background: #e3f2fd;
-  border-left-color: #0696d7;
-  color: #0696d7;
+  background: #e6f2fb;
+  border-left-color: #0380d5;
+  color: #0380d5;
   font-weight: 500;
 }
 
@@ -202,7 +202,7 @@
 }
 .share-btn {
   padding: 6px 14px;
-  background: #0696d7;
+  background: #0380d5;
   color: white;
   border: none;
   border-radius: 6px;
@@ -212,7 +212,7 @@
 }
 
 .share-btn:hover {
-  background: #0578b5;
+  background: #075985;
 }
 
 .share-panel {
@@ -232,7 +232,7 @@
 .share-panel-title {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1a1a2e;
+  color: #0f172a;
 }
 
 .share-expiry-options {
@@ -251,14 +251,14 @@
 }
 
 .share-expiry-btn.active {
-  border-color: #0696d7;
-  color: #0696d7;
-  background: #e3f2fd;
+  border-color: #0380d5;
+  color: #0380d5;
+  background: #e6f2fb;
 }
 
 .share-generate-btn {
   padding: 6px 16px;
-  background: #0696d7;
+  background: #0380d5;
   color: white;
   border: none;
   border-radius: 6px;
@@ -291,7 +291,7 @@
 
 .share-copy-btn {
   padding: 5px 14px;
-  background: #1a1a2e;
+  background: #0c4a6e;
   color: white;
   border: none;
   border-radius: 6px;

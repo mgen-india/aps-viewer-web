@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 export interface User {
   name: string;
   email: string;
+  job_title?: string;
 }
 
 export interface AuthStatus {
