@@ -26,42 +26,8 @@
           Expires {{ viewerData.expires_at | date:'mediumDate' }}
         </span>
       }
-        @if (!viewerData.is_shared) {
-          <button class="share-btn" (click)="onShareToggle()">⤴ Share</button>
-        }
       </div>
     </div>
-
-    @if (!viewerData.is_shared && showSharePanel) {
-      <div class="share-panel">
-        <div class="share-panel-inner">
-          <span class="share-panel-title">Share this model</span>
-          <div class="share-expiry-options">
-            <button class="share-expiry-btn" [class.active]="shareExpiry === 7" (click)="shareExpiry = 7">7 days</button>
-            <button class="share-expiry-btn" [class.active]="shareExpiry === 30" (click)="shareExpiry = 30">30 days</button>
-            <button class="share-expiry-btn" [class.active]="shareExpiry === 90" (click)="shareExpiry = 90">90 days</button>
-          </div>
-          @if (!shareUrl) {
-            <button class="share-generate-btn" 
-              [disabled]="isGeneratingShare || shareExpiry === 0" 
-              (click)="onGenerateShare()">
-              {{ isGeneratingShare ? 'Generating...' : 'Generate Link' }}
-            </button>
-          }
-          @if (shareUrl) {
-            <div class="share-url-row">
-              <input class="share-url-input" [value]="shareUrl" readonly />
-              <button class="share-copy-btn" (click)="onCopy()">
-                {{ copied ? '✓ Copied' : 'Copy' }}
-              </button>
-            </div>
-          }
-          @if (shareError) {
-            <span class="share-error">{{ shareError }}</span>
-          }
-        </div>
-      </div>
-    }
   }
 
   <div class="viewer-body">

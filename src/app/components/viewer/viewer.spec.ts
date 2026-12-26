@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideRouter } from '@angular/router';
+
 import { Viewer } from './viewer';
 
 describe('Viewer', () => {
@@ -9,6 +11,7 @@ describe('Viewer', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Viewer],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Viewer);

@@ -1,6 +1,6 @@
 # APS Viewer Web
 
-Angular frontend for the APS Viewer application. Allows ACC (Autodesk Construction Cloud) users to browse their hubs, projects, folders and files, generate shareable links for 3D models, and let clients view those models without an Autodesk account.
+Angular frontend for the APS Viewer application. Allows ACC (Autodesk Construction Cloud) users to browse their hubs, projects, folders and files, and view models. Public share links are disabled in this release.
 
 ## Related Repositories
 
@@ -197,3 +197,12 @@ ng test --watch=false --browsers=ChromeHeadless
 # With Docker
 docker compose exec web npx ng test --watch=false --browsers=ChromeHeadless
 ```
+
+## Production deployment
+
+```bash
+docker build --platform linux/amd64 -t aps-viewer-web .
+```
+
+nginx proxies `/api` to `api:3000`, so the API must be reachable under the host name `api`.
+The container serves plain HTTP on port 80; terminate TLS in front of it.
