@@ -1,208 +1,56 @@
 # APS Viewer Web
 
-Angular frontend for the APS Viewer application. Allows ACC (Autodesk Construction Cloud) users to browse their hubs, projects, folders and files, and view models. Public share links are disabled in this release.
+Angular frontend for APS Viewer. Signed-in Autodesk users browse ACC hubs, projects and folders, and view models. Intended for internal use.
 
-## Related Repositories
+API: [aps-viewer-api](https://github.com/mgen-india/aps-viewer-api)
 
-| Repository | Description |
-|---|---|
-| [aps-viewer-api](https://github.com/unnikrishnannp0371/aps-viewer-api) | Ruby on Rails API backend |
-| [aps-viewer-web](https://github.com/unnikrishnannp0371/aps-viewer-web) | This repo — Angular frontend |
-| [aps-viewer-deploy](https://github.com/unnikrishnannp0371/aps-viewer-deploy) | Docker & deployment config |
+**Stack:** Angular 21, Node.js 22, nginx 1.27 (production image).
 
----
+## Environment variables
 
-## Tech Stack
+None. The app calls `/api/v1` on its own hostname, so one build works in every environment. API settings are in the API repository.
 
-| Technology | Version | Purpose |
-|---|---|---|
-| Angular | 21 | Frontend framework |
-| TypeScript | latest | Language |
-| Node.js | 22 | Runtime |
-| Nginx | 1.27 | Static file server (production) |
-| Docker | latest | Containerization |
+## Local development without Docker
 
----
-
-## Prerequisites
-
-### With Docker (recommended)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop)
-- Clone all three repos and follow setup in [aps-viewer-deploy](https://github.com/unnikrishnannp0371/aps-viewer-deploy)
-
-### Without Docker
-- Node.js 22+
-- npm
-
----
-
-## Running with Docker (Recommended)
-
-Docker setup is managed from the deploy repository. Follow the setup guide there:
+Start the API first (port 3000), then:
 
 ```bash
-# Clone all three repos side by side
-mkdir aps-viewer && cd aps-viewer
-git clone https://github.com/unnikrishnannp0371/aps-viewer-api.git
-git clone https://github.com/unnikrishnannp0371/aps-viewer-web.git
-git clone https://github.com/unnikrishnannp0371/aps-viewer-deploy.git
-
-# Follow setup instructions in deploy repo
-cd aps-viewer-deploy
+npm ci
+npm start -- --proxy-config proxy.conf.json
 ```
 
-See [aps-viewer-deploy](https://github.com/unnikrishnannp0371/aps-viewer-deploy) for full Docker setup instructions.
+Open `http://localhost:4200`. The API needs the matching callback and frontend URLs; see its README.
 
----
+Do not expose the development server to a network.
 
-## Running without Docker
+`Dockerfile.dev` builds the development image. The Compose file that uses it is kept outside this repository.
 
-**1. Clone the repo**
-```bash
-git clone https://github.com/unnikrishnannp0371/aps-viewer-web.git
-cd aps-viewer-web
-```
-
-**2. Install dependencies**
-```bash
-npm install
-```
-
-**3. Configure environment**
-
-For local development, the app connects to the Rails API at `http://localhost:3000`.
-
-Make sure the Rails API is running before starting the frontend.
-
-**4. Start the development server**
-```bash
-ng serve
-```
-
-App runs on `http://localhost:4200`.
-
----
-
-## Available Scripts
+## Build and test
 
 ```bash
-# Start development server
-npm start
-# or
-ng serve
-
-# Build for production
-ng build --configuration production
-
-# Run tests
-ng test
-
-# Run tests headless (CI)
-ng test --watch=false --browsers=ChromeHeadless
-
-# Lint
-ng lint
+npm test -- --watch=false
+npm run build
+npm audit --omit=dev
 ```
 
----
-
-## Project Structure
-
-```
-aps-viewer-web/
-├── src/
-│   ├── app/
-│   │   ├── components/          ← Reusable UI components
-│   │   ├── pages/               ← Route-level page components
-│   │   │   ├── login/           ← Login page
-│   │   │   ├── dashboard/       ← Main dashboard
-│   │   │   └── viewer/          ← Public 3D model viewer
-│   │   ├── services/            ← API communication services
-│   │   ├── guards/              ← Route guards (auth)
-│   │   └── app.routes.ts        ← Application routing
-│   ├── environments/
-│   │   ├── environment.ts       ← Development config
-│   │   └── environment.prod.ts  ← Production config
-│   └── index.html
-├── Dockerfile                   ← Production Docker image (Nginx)
-├── Dockerfile.dev               ← Development Docker image (ng serve)
-└── nginx.conf                   ← Nginx config inside production container
-```
-
----
-
-## Key Features
-
-- **Hub Browser** — Browse all ACC hubs the user has access to
-- **Project Browser** — Navigate projects, folders and files
-- **Share Link Generator** — Create shareable links for 3D models with expiry
-- **Public Viewer** — View 3D models via share link without Autodesk account
-- **Autodesk OAuth** — Secure 3-legged OAuth login flow
-
----
-
-## Application Routes
-
-| Route | Description | Auth Required |
-|---|---|---|
-| `/login` | Login page with Autodesk OAuth button | No |
-| `/dashboard` | Main hub and project browser | Yes |
-| `/viewer/:token` | Public 3D model viewer via share link | No |
-
----
-
-## Docker Files
-
-| File | Purpose |
-|---|---|
-| `Dockerfile` | Production image — builds Angular, serves via Nginx |
-| `Dockerfile.dev` | Development image — runs `ng serve` with live reload |
-| `nginx.conf` | Nginx config inside production container — handles SPA routing |
-
-### How Production Build Works
-
-```
-Dockerfile (production)
-    │
-    ├── Stage 1 (builder)
-    │   └── Node.js image
-    │       └── npm ci
-    │       └── ng build --configuration production
-    │           └── outputs to dist/aps-viewer-web/browser/
-    │
-    └── Stage 2 (production)
-        └── Nginx alpine image
-            └── copies dist/ files
-            └── serves on port 80
-```
-
-The production build:
-- Compiles TypeScript to JavaScript
-- Enables AOT (Ahead of Time) compilation
-- Tree-shakes unused code
-- Minifies and compresses output
-- Outputs hashed filenames for cache busting
-
----
-
-## Running Tests
-
-```bash
-# Without Docker
-ng test
-
-# Headless (for CI)
-ng test --watch=false --browsers=ChromeHeadless
-
-# With Docker
-docker compose exec web npx ng test --watch=false --browsers=ChromeHeadless
-```
-
-## Production deployment
+## Production
 
 ```bash
 docker build --platform linux/amd64 -t aps-viewer-web .
 ```
 
-nginx proxies `/api` to `api:3000`, so the API must be reachable under the host name `api`.
-The container serves plain HTTP on port 80; terminate TLS in front of it.
+The container serves the app on port 80 over plain HTTP. Its `nginx.conf` also proxies `/api` to `http://api:3000`, so as built it expects the API under the host name `api`. If a shared proxy routes `/api` instead, remove that block once the proxy is in place.
+
+The server must provide HTTPS and restrict access (office or VPN IPs, or a password).
+
+The GitHub workflow `deploy.yml` deploys on every push to `main`. Keep it disabled until the deployment target is decided.
+
+## Routes
+
+| Path | Purpose |
+|---|---|
+| `/login` | Sign in with Autodesk |
+| `/browser` | Hubs, projects, folders and files |
+| `/view/auth/:urn` | Model viewer |
+
+Public share links are disabled in this release.
